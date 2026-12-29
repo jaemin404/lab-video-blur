@@ -1,0 +1,14 @@
+{
+  "video": "experiment.mp4",
+  "sigma": 36,
+  "objects": [
+    {"name": "test device", "frame": 120,
+     "points": [[960, 540], [1010, 600], [900, 480]],
+     "negative": [[1200, 540], [760, 520]]},
+    {"name": "laptop", "frame": 120,
+     "points": [[300, 700], [420, 640], [360, 820]],
+     "negative": [[560, 700]]},
+    {"name": "hand", "frame": 300, "range": [250, 900], "fill_holes": false,
+     "points": [[700, 650], [740, 700]]}
+  ]
+}

@@ -1,0 +1,10 @@
+# Install PyTorch for your graphics card first (https://pytorch.org), or let blur.bat / blur.sh do it:
+# they use uv with --torch-backend=auto, which picks the CUDA, ROCm, XPU or CPU build by itself.
+torch
+torchvision
+# The tracking code uses Ultralytics' SAM 2 video predictor internals, so the version is pinned.
+ultralytics==8.4.257
+opencv-python
+imageio-ffmpeg
+# Optional: lets the program size its frame cache to the free memory.
+psutil

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+# model weights, downloaded on first run
+*.pt
+# videos and job folders
+jobs/
+*.mp4
+*.mov
+*.mkv
+*.masks.npz

@@ -1,0 +1,21 @@
+{
+  "name": "lab-video-blur",
+  "owner": {
+    "name": "jaemin404"
+  },
+  "metadata": {
+    "description": "Blur the background of lab and demo videos while chosen objects stay sharp",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "lab-video-blur",
+      "description": "Keep the test device, laptop and hands sharp and blur everything else in a video, with SAM 2 segmentation on the GPU",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/lab-video-blur"
+      ]
+    }
+  ]
+}
