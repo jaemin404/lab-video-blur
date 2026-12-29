@@ -4,7 +4,7 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 [한국어 안내는 아래에 있습니다.](#한국어)
 
-<p align="center"><img src="docs/demo/before_after.gif" width="100%" alt="Before and after: only the chosen worker, then only the vehicle, stays sharp"></p>
+<p align="center"><img src="docs/demo/before_after.gif" width="100%" alt="Before and after: only the chosen worker stays sharp"></p>
 
 > **Beta.** On a graphics card it has only been run on Windows with an NVIDIA RTX 3090. AMD, Intel, Apple and the mouse-click window (`click`, dragging a video onto `blur.bat`) are written but untested; reports are welcome.
 
@@ -160,9 +160,14 @@ The job format is in [references/job-format.md](skills/lab-video-blur/references
 
 ## Compared with simple box tracking (CPU)
 
+<details>
+<summary>Show the GIF of this clip (3.6 MB)</summary>
+
 <img src="docs/demo.gif" width="100%" alt="Original, simple box tracking and lab-video-blur on the 30 s clip">
 
 *Left: original. Middle: what a plain prompt gave (a box tracker), which keeps a rectangle sharp and loses the vehicle. Right: lab-video-blur. Bystanders' faces in the left and middle panels were blurred for this demo.*
+
+</details>
 
 The same 30-second 1080p 60 fps clip (a vehicle turning from front to side to rear, people and booths around it) was processed twice in a cloud workspace with 4 CPU threads and no graphics card. Both versions got the same hints: points on the object in three frames. This is one clip against one simple method that a plain prompt may lead to, not a general comparison with prompting.
 
