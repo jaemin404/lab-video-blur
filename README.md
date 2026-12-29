@@ -8,6 +8,14 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 *Left: original. Middle: a plain prompt (box tracker), which keeps a rectangle sharp and loses the vehicle. Right: lab-video-blur, which keeps only the vehicle's outline sharp. Faces of bystanders in the left and middle panels were blurred for this demo.*
 
+**Processing time**
+
+| Machine | Clip | Time |
+| - | - | - |
+| NVIDIA RTX 3090, quality `best` | 24 s, 4K, 30 fps, four objects | 55 s |
+| NVIDIA RTX 3090, quality `best` | 33 s, 4K, 60 fps, HDR | 2 min 17 s |
+| Cloud CPU, 4 threads, no graphics card | the 30 s, 1080p, 60 fps demo clip above | 392 s (a plain prompt: 277 s) |
+
 ## What it does
 
 - You (or Claude) mark a few points on each object in one frame.
