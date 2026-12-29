@@ -4,6 +4,10 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 [한국어 안내는 아래에 있습니다.](#한국어)
 
+![Original, a plain prompt with a box tracker, and lab-video-blur on the same clip](docs/demo.gif)
+
+*Left: original. Middle: a plain prompt (box tracker), which keeps a rectangle sharp and loses the vehicle. Right: lab-video-blur, which keeps only the vehicle's outline sharp. Faces of bystanders in the left and middle panels were blurred for this demo.*
+
 ## What it does
 
 - You (or Claude) mark a few points on each object in one frame.
@@ -84,10 +88,6 @@ python skills/lab-video-blur/scripts/blur_video.py --help
 | `watch FOLDER` | Runs every `FOLDER/<name>/job.json` that appears. |
 
 The job format is in [references/job-format.md](skills/lab-video-blur/references/job-format.md).
-
-## Demo
-
-A before/after GIF on a free stock clip is coming.
 
 ## Compared with a plain prompt (CPU)
 
