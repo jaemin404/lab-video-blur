@@ -4,29 +4,31 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 [한국어 안내는 아래에 있습니다.](#한국어)
 
-<p align="center"><a href="docs/demo/before_after.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/before_after.gif"><img src="docs/demo/before_after.jpg" width="100%" alt="Before and after: only the chosen worker stays sharp"></picture></a></p>
+<p align="center"><a href="docs/demo/before_after.gif"><img src="docs/demo/before_after.jpg" width="100%" alt="Before and after: only the chosen worker stays sharp"></a></p>
 
 > **Beta.** On a graphics card it has only been run on Windows with an NVIDIA RTX 3090. AMD, Intel, Apple and the mouse-click window (`click`, dragging a video onto `blur.bat`) are written but untested; reports are welcome.
 
 ## Demo
 
+Tap or click a picture to play it.
+
 Left: original. Middle: simple box tracking (`bench/baseline_box.py`). Right: this skill. Both got the same marked points, and only one worker was marked in the second clip.
 
 ### A vehicle turning, hand-held camera
 
-<a href="docs/demo/demo_car.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_car.gif"><img src="docs/demo/demo_car.jpg" width="100%" alt="Vehicle: original, simple box tracking, lab-video-blur"></picture></a>
+<a href="docs/demo/demo_car.gif"><img src="docs/demo/demo_car.jpg" width="100%" alt="Vehicle: original, simple box tracking, lab-video-blur"></a>
 
 ### One of two workers, dressed alike
 
 The box loses her at the pillar and stays there.
 
-<a href="docs/demo/demo_worker.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_worker.gif"><img src="docs/demo/demo_worker.jpg" width="100%" alt="Workers: original, simple box tracking, lab-video-blur"></picture></a>
+<a href="docs/demo/demo_worker.gif"><img src="docs/demo/demo_worker.jpg" width="100%" alt="Workers: original, simple box tracking, lab-video-blur"></a>
 
 ### Kettle, mug, hands and the stream of coffee
 
 Six small objects, including a thin spout.
 
-<a href="docs/demo/demo_coffee.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_coffee.gif"><img src="docs/demo/demo_coffee.jpg" width="100%" alt="Coffee: original, simple box tracking, lab-video-blur"></picture></a>
+<a href="docs/demo/demo_coffee.gif"><img src="docs/demo/demo_coffee.jpg" width="100%" alt="Coffee: original, simple box tracking, lab-video-blur"></a>
 
 Faces are pixelated in these GIFs for privacy. The program itself does not do that.
 
@@ -163,7 +165,7 @@ The job format is in [references/job-format.md](skills/lab-video-blur/references
 <details>
 <summary>Show the GIF of this clip (3.6 MB)</summary>
 
-<a href="docs/demo.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo.gif"><img src="docs/demo.jpg" width="100%" alt="Original, simple box tracking and lab-video-blur on the 30 s clip"></picture></a>
+<a href="docs/demo.gif"><img src="docs/demo.jpg" width="100%" alt="Original, simple box tracking and lab-video-blur on the 30 s clip"></a>
 
 *Left: original. Middle: what a plain prompt gave (a box tracker), which keeps a rectangle sharp and loses the vehicle. Right: lab-video-blur. Bystanders' faces in the left and middle panels were blurred for this demo.*
 
@@ -218,7 +220,7 @@ AGPL-3.0-or-later (see [LICENSE](LICENSE)). The program uses [Ultralytics](https
 
 ### 전후 비교
 
-위 [Demo](#demo)의 GIF는 왼쪽부터 원본, 단순 박스 추적, 이 스킬입니다. 두 방식에 같은 점을 찍어 주었습니다.
+위 [Demo](#demo)의 사진을 누르면 GIF로 움직입니다. 각 GIF는 왼쪽부터 원본, 단순 박스 추적, 이 스킬입니다. 두 방식에 같은 점을 찍어 주었습니다.
 
 - **차:** 손으로 들고 찍은 영상에서 차가 옆에서 뒤로 도는 장면
 - **작업자:** 비슷한 옷을 입은 두 사람 중 한 명만 선명하게. 박스 방식은 기둥에서 사람을 놓칩니다.
