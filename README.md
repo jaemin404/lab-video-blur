@@ -4,7 +4,7 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 [한국어 안내는 아래에 있습니다.](#한국어)
 
-<p align="center"><img src="docs/demo/before_after.gif" width="100%" alt="Before and after: only the chosen worker stays sharp"></p>
+<p align="center"><a href="docs/demo/before_after.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/before_after.gif"><img src="docs/demo/before_after.jpg" width="100%" alt="Before and after: only the chosen worker stays sharp"></picture></a></p>
 
 > **Beta.** On a graphics card it has only been run on Windows with an NVIDIA RTX 3090. AMD, Intel, Apple and the mouse-click window (`click`, dragging a video onto `blur.bat`) are written but untested; reports are welcome.
 
@@ -14,19 +14,19 @@ Left: original. Middle: simple box tracking (`bench/baseline_box.py`). Right: th
 
 ### A vehicle turning, hand-held camera
 
-<img src="docs/demo/demo_car.gif" width="100%" alt="Vehicle: original, simple box tracking, lab-video-blur">
+<a href="docs/demo/demo_car.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_car.gif"><img src="docs/demo/demo_car.jpg" width="100%" alt="Vehicle: original, simple box tracking, lab-video-blur"></picture></a>
 
 ### One of two workers, dressed alike
 
 The box loses her at the pillar and stays there.
 
-<img src="docs/demo/demo_worker.gif" width="100%" alt="Workers: original, simple box tracking, lab-video-blur">
+<a href="docs/demo/demo_worker.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_worker.gif"><img src="docs/demo/demo_worker.jpg" width="100%" alt="Workers: original, simple box tracking, lab-video-blur"></picture></a>
 
 ### Kettle, mug, hands and the stream of coffee
 
 Six small objects, including a thin spout.
 
-<img src="docs/demo/demo_coffee.gif" width="100%" alt="Coffee: original, simple box tracking, lab-video-blur">
+<a href="docs/demo/demo_coffee.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo/demo_coffee.gif"><img src="docs/demo/demo_coffee.jpg" width="100%" alt="Coffee: original, simple box tracking, lab-video-blur"></picture></a>
 
 Faces are pixelated in these GIFs for privacy. The program itself does not do that.
 
@@ -163,7 +163,7 @@ The job format is in [references/job-format.md](skills/lab-video-blur/references
 <details>
 <summary>Show the GIF of this clip (3.6 MB)</summary>
 
-<img src="docs/demo.gif" width="100%" alt="Original, simple box tracking and lab-video-blur on the 30 s clip">
+<a href="docs/demo.gif"><picture><source media="(min-width: 768px)" srcset="docs/demo.gif"><img src="docs/demo.jpg" width="100%" alt="Original, simple box tracking and lab-video-blur on the 30 s clip"></picture></a>
 
 *Left: original. Middle: what a plain prompt gave (a box tracker), which keeps a rectangle sharp and loses the vehicle. Right: lab-video-blur. Bystanders' faces in the left and middle panels were blurred for this demo.*
 
