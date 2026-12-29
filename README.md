@@ -15,6 +15,7 @@ A [Claude skill](https://support.claude.com/en/articles/12512176-what-are-skills
 
 ```
 .claude-plugin/marketplace.json   Claude Code plugin marketplace entry
+bench/                            comparisons: plain-prompt baseline, graphics card vs CPU
 skills/lab-video-blur/
 ├── SKILL.md                      instructions Claude follows
 ├── LICENSE.txt
@@ -84,6 +85,30 @@ python skills/lab-video-blur/scripts/blur_video.py --help
 
 The job format is in [references/job-format.md](skills/lab-video-blur/references/job-format.md).
 
+## Demo
+
+A before/after GIF on a free stock clip is coming.
+
+## Compared with a plain prompt (CPU)
+
+The same 30-second 1080p 60 fps clip (a vehicle turning from front to side to rear, people and booths around it) was processed twice in a cloud workspace with 4 CPU threads and no graphics card. Both versions got the same hints: points on the object in three frames.
+
+| Version | How it works | Time | Result |
+| - | - | - | - |
+| Plain prompt | box around the points, OpenCV MIL tracker, blur outside the box | 277 s | A rectangle stays sharp, so people and booths inside it stay sharp too. After about 13 s the box drifts to a walking person and the object is blurred. |
+| lab-video-blur | SAM 2.1 small (picked automatically on a CPU), optical flow between segmented frames | 392 s | The object's outline stays sharp through the whole turn; the people and booths around it are blurred. |
+
+On a CPU the skill is about 1.4x slower, and the result is clearly better. Times on a graphics card for this comparison have not been measured yet.
+
+To run the comparison on your own clips:
+
+```
+python bench/baseline_box.py job.json plain_prompt.mp4      # plain-prompt baseline
+python bench/bench.py job.json [job.json ...]               # graphics card vs CPU, writes bench/results/results.md
+```
+
+`LVB_DEVICE=cpu` forces the CPU (and a software encoder) for a fair comparison on a machine with a graphics card.
+
 ## Speed
 
 Measured on an NVIDIA RTX 3090 with quality `best`:
@@ -118,6 +143,15 @@ AGPL-3.0-or-later (see [LICENSE](LICENSE)). The program uses [Ultralytics](https
 ### 속도
 
 RTX 3090, 품질 `best` 기준으로 4K 30fps 24초 영상(물체 4개)이 55초, 4K 60fps HDR 33초 영상이 2분 17초 걸렸습니다. 다른 그래픽카드는 아직 측정하지 않았습니다.
+
+### 프롬프트만 쓴 방식과 비교 (CPU)
+
+같은 30초 1080p 60fps 영상(앞→옆→뒤로 도는 물체, 주변에 사람과 부스)을 그래픽카드 없는 CPU 4스레드 환경에서 두 번 처리했어요. 두 방식 모두 같은 힌트(세 프레임에 찍은 점)를 받았어요.
+
+- **프롬프트만 (박스 추적):** 277초. 네모 박스만 선명해서 박스 안의 사람·부스도 남고, 13초쯤부터 박스가 걷는 사람 쪽으로 옮겨가 물체가 흐려졌어요.
+- **lab-video-blur:** 392초. 도는 동안 물체 윤곽만 선명하고 주변은 블러됐어요.
+
+CPU에서는 약 1.4배 느리지만 결과는 확실히 나아요. 그래픽카드에서의 비교 시간은 아직 재지 않았어요. 비교는 `bench/baseline_box.py`와 `bench/bench.py`로 직접 돌려 볼 수 있어요.
 
 ### 라이선스
 
