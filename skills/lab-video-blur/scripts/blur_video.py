@@ -18,7 +18,7 @@ searched, which gives finer edges for small or thin objects. "quality" is auto, 
 "step" (optional): segment every n-th frame only and follow the motion in between; by default about 8 frames per second.
 The full job format is in references/job-format.md next to SKILL.md.
 
-Environment: LVB_MASKS=1 also saves the masks next to the output as <out>.masks.npz (for debugging).
+Environment: LVB_MASKS=1 also saves the masks next to the output as <out>.masks.npz (for debugging).\nLVB_DEVICE=cpu runs everything on the CPU even when a graphics card is there (for speed comparisons).
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 """
@@ -200,8 +200,11 @@ def unjpeg(j):
 # ---------------------------------------------------------------- graphics card
 
 def pick_device():
-    """(device, name, memory in GB). Covers NVIDIA, AMD with ROCm, Intel Arc and Apple; otherwise the CPU."""
+    """(device, name, memory in GB). Covers NVIDIA, AMD with ROCm, Intel Arc and Apple; otherwise the CPU.
+    LVB_DEVICE=cpu forces the CPU, for example to compare speeds."""
     import torch
+    if os.environ.get('LVB_DEVICE', '').lower() == 'cpu':
+        return 'cpu', 'CPU (forced with LVB_DEVICE=cpu)', 0.0
     if torch.cuda.is_available():       # NVIDIA, and AMD in the ROCm build
         k = max(range(torch.cuda.device_count()), key=lambda n: torch.cuda.get_device_properties(n).total_memory)
         q = torch.cuda.get_device_properties(k)
@@ -637,6 +640,8 @@ def encoder(deep=False):
                  ['h264_videotoolbox', '-q:v', '65'])
         soft, pix = ['libx264', '-preset', 'veryfast', '-crf', '18'], 'yuv420p'
     tag = ['-tag:v', 'hvc1'] if deep else []
+    if os.environ.get('LVB_DEVICE', '').lower() == 'cpu':
+        tries = ()      # a machine without a graphics card has no hardware encoder either
     for a in tries:
         r = subprocess.run([tool(), '-v', 'error', '-f', 'lavfi', '-i', 'color=black:s=1280x720:d=0.2',
                             '-pix_fmt', pix, '-c:v', *a, '-f', 'null', '-'], capture_output=True)

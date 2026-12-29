@@ -9,3 +9,6 @@ jobs/
 *.mov
 *.mkv
 *.masks.npz
+
+# benchmark outputs
+bench/results/
